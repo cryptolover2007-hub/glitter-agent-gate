@@ -6,7 +6,7 @@ Discovery is inbound: agents find the endpoints in x402 indexes (XRPL AI Hub, CD
 A2A agent cards and llms.txt. No ad spend.
 
 Revenue lines, in order of realism:
-1. **First-party tools (v1):** web→Markdown ($0.02), XRPL/crypto data ($0.002), file conversion ($0.05), JSON utils ($0.005).
+1. **First-party tools (12 services, prices as of 26 Nov 2026):** hello ($0.0001), JSON utils ($0.001), web→Markdown ($0.002), XRPL account data / XRPL extras ($0.003), Base data ($0.004), file conversion / XRPL pre-send check ($0.005), and the higher-value checks at $0.01 (XRPL token safety, Base token safety, Base honeypot, web summary/extract). Source of truth: `src/catalog.ts`; live list at `/services`.
 2. **Listing marketplace (secondary):** other providers list behind the gateway. Earn by (a) a recorded % fee settled later (`PLATFORM_FEE_BPS`),
    (b) a flat paid listing or featured placement, or (c) a hosted-listing plan. All of these stay non-custodial. Taking custody of others' payments would bring compliance risk.
 3. **Premium tiers later:** bigger file limits, batch endpoints, cached/historical XRPL data, a hardened sandbox.

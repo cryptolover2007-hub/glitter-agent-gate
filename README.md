@@ -19,14 +19,14 @@ once the Solana receiving wallet has a USDC token account (checked every 10 minu
 | Slug | What | Price (XRP / RLUSD / USDC) |
 |---|---|---|
 | `base-token-safety` | Base ERC-20 risk check: upgradeable proxy + admin, owner powers read from the real contract code (mint, pause, blacklist, fee setters, max-tx, trading switch), live paused(), Uniswap v2/v3 + Aerodrome pool liquidity, buy/transfer/sell simulation with taxes. RPC failures are not charged. | 0.010905 / 0.01 / 0.01 |
-| `base-honeypot` | Base honeypot / tax simulation only: eth_call with a state override (no keys, nothing sent) buys, transfers and sells through the deepest pool; returns canSell, buy/transfer/sell tax, round-trip loss. | 0.005453 / 0.005 / 0.005 |
-| `base-data` | `/balance`, `/token`, `/block`, `/tx`, `/transfers` on Base with 5 fallback RPCs. Empty results are 404 and not charged. | 0.002182 / 0.002 / 0.002 |
-| `xrpl-presend` | XRPL check before sending: account exists or amount covers reserve, destination tag required, DepositAuth, DisallowXRP, blackholed, and for tokens trust line / frozen line / global freeze / require-auth / limit. Verdict ok_to_send / send_with_caution / do_not_send. | 0.001091 / 0.001 / 0.001 |
-| `xrpl-more` | `/nfts`, `/amm`, `/orderbook`, `/history` on the XRP Ledger. Empty results are 404 and not charged. | 0.001091 / 0.001 / 0.001 |
-| `web-ai` | `/summary` (extractive key sentences) and `/extract` (named fields from page metadata / JSON-LD). robots.txt honoured, every redirect re-checked, no emails or phone numbers collected. | 0.005453 / 0.005 / 0.005 |
-| `xrpl-token-safety` | XRPL issued-token risk check: freeze / global freeze / NoFreeze, clawback, require-auth, transfer fee, blackholed keys, XRP AMM depth + price, holder concentration. Risk level + plain-English flags. | 0.005454 / 0.005 / 0.005 |
+| `base-honeypot` | Base honeypot / tax simulation only: eth_call with a state override (no keys, nothing sent) buys, transfers and sells through the deepest pool; returns canSell, buy/transfer/sell tax, round-trip loss. | 0.010905 / 0.01 / 0.01 |
+| `base-data` | `/balance`, `/token`, `/block`, `/tx`, `/transfers` on Base with 5 fallback RPCs. Empty results are 404 and not charged. | 0.004364 / 0.004 / 0.004 |
+| `xrpl-presend` | XRPL check before sending: account exists or amount covers reserve, destination tag required, DepositAuth, DisallowXRP, blackholed, and for tokens trust line / frozen line / global freeze / require-auth / limit. Verdict ok_to_send / send_with_caution / do_not_send. | 0.005454 / 0.005 / 0.005 |
+| `xrpl-more` | `/nfts`, `/amm`, `/orderbook`, `/history` on the XRP Ledger. Empty results are 404 and not charged. | 0.003273 / 0.003 / 0.003 |
+| `web-ai` | `/summary` (extractive key sentences) and `/extract` (named fields from page metadata / JSON-LD). robots.txt honoured, every redirect re-checked, no emails or phone numbers collected. | 0.010905 / 0.01 / 0.01 |
+| `xrpl-token-safety` | XRPL issued-token risk check: freeze / global freeze / NoFreeze, clawback, require-auth, transfer fee, blackholed keys, XRP AMM depth + price, holder concentration. Risk level + plain-English flags. | 0.010905 / 0.01 / 0.01 |
 | `web-markdown` | Public web page → clean Markdown (Readability). Honors robots.txt. **No captcha/paywall/bot-protection bypass**; blocked pages return an error and are not charged. | 0.002182 / 0.002 / 0.002 |
-| `xrpl-data` | `/account` (balance, reserve, spendable, trust lines, last 10 txs), `/token` (issuer, supply, XRP AMM price), `/prices` (CoinGecko). Mainnet or testnet ledgers. | 0.001091 / 0.001 / 0.001 |
+| `xrpl-data` | `/account` (balance, reserve, spendable, trust lines, last 10 txs), `/token` (issuer, supply, XRP AMM price), `/prices` (CoinGecko). Mainnet or testnet ledgers. | 0.003273 / 0.003 / 0.003 |
 | `convert` | PDF / CSV / TSV / XLSX / HTML → JSON or text. Raw bytes, or JSON `{url}` / `{content_base64}`. 10 MB max. | 0.005454 / 0.005 / 0.005 |
 | `json-tools` | Safe deterministic JSON ops (pick, flatten, sort_by, dedupe, to_csv…). No eval, no user regex. | 0.001091 / 0.001 / 0.001 |
 | `hello` | Smallest paid call, for testing clients. | 0.0001 / 0.0001 / 0.001 |

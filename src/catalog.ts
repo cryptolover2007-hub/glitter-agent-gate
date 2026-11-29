@@ -1,6 +1,10 @@
 // First-party paid services ("the plumbing agents pay for").
 // Prices follow Johnny's USD ranges, expressed in XRP / RLUSD / USDC.
 // XRP amounts assume ~US$0.917/XRP (CoinGecko, 25 Nov 2026); re-check when XRP moves. Prices cut to market rates on 25 Nov 2026.
+// 26 Nov 2026: raised the higher-value data/safety tools toward typical x402 market prices ($0.003-$0.01/call):
+//   xrpl-data, xrpl-more 0.001 -> 0.003 | xrpl-presend 0.001 -> 0.005 | xrpl-token-safety 0.005 -> 0.01
+//   base-honeypot 0.005 -> 0.01 | base-data 0.002 -> 0.004 | web-ai 0.005 -> 0.01. Unchanged: web-markdown, convert, json-tools, base-token-safety, hello.
+//   XRP drops use the same rate as before (1 USD = 1,091,000 drops, i.e. 0.001 USD = 1091 drops).
 import type { Env, PaidService } from "./types";
 import { webMarkdownHandler } from "./services/web-markdown";
 import { validateXrplData, xrplDataHandler } from "./services/xrpl-data";
@@ -43,7 +47,7 @@ export function ownServices(env: Env): PaidService[] {
       slug: "xrpl-data", kind: "own", providerId: "own", payTo,
       name: "XRPL & crypto data feed",
       description: "Clean JSON from public sources: XRPL account summary (balance, reserve, spendable, trust lines, last 10 txs), XRPL token/issuer info with XRP AMM pool price, and spot prices from CoinGecko. Mainnet or testnet ledgers.",
-      price: { xrpDrops: "1091", rlusd: "0.001", usdc: "0.001" },
+      price: { xrpDrops: "3273", rlusd: "0.003", usdc: "0.003" },
       tags: ["xrpl", "crypto", "prices", "onchain-data", "rlusd"],
       validate: validateXrplData,
       handler: xrplDataHandler,
@@ -67,7 +71,7 @@ export function ownServices(env: Env): PaidService[] {
       slug: "xrpl-token-safety", kind: "own", providerId: "own", payTo,
       name: "XRPL token safety check",
       description: "Risk check for any XRP Ledger issued token before you buy, hold or accept it: issuer freeze/global-freeze/NoFreeze, clawback, require-auth, transfer fee, blackholed or active issuer keys, XRP AMM pool depth and price, and holder concentration (top 1/top 10 share, AMM excluded). Returns a risk level with plain-English flags. Live from public XRPL nodes; informational, not financial advice.",
-      price: { xrpDrops: "5454", rlusd: "0.005", usdc: "0.005" },
+      price: { xrpDrops: "10905", rlusd: "0.01", usdc: "0.01" },
       tags: ["xrpl", "token-safety", "risk", "amm", "due-diligence"],
       validate: (req) => validateSafety(req),
       handler: (req, env) => safetyHandler(req, env),
@@ -104,7 +108,7 @@ export function ownServices(env: Env): PaidService[] {
       slug: "base-honeypot", kind: "own", providerId: "own", payTo,
       name: "Base honeypot and tax simulator",
       description: "Simulates a small buy, a wallet-to-wallet transfer and a sell of a Base ERC-20 against its deepest Uniswap v2/v3 or Aerodrome pool (eth_call with state overrides: nothing is sent on-chain) and reports whether you can sell, buy/sell/transfer tax and round-trip loss. Informational, not financial advice.",
-      price: { xrpDrops: "5453", rlusd: "0.005", usdc: "0.005" },
+      price: { xrpDrops: "10905", rlusd: "0.01", usdc: "0.01" },
       tags: ["base", "honeypot", "tax", "simulation", "erc20"],
       validate: (req) => validateBaseToken(req),
       handler: (req, env) => honeypotHandler(req, env),
@@ -118,7 +122,7 @@ export function ownServices(env: Env): PaidService[] {
       slug: "base-data", kind: "own", providerId: "own", payTo,
       name: "Base chain data",
       description: "Live JSON from Base mainnet via several public nodes with fallback: ETH and ERC-20 balances, token info, latest block, transaction status, and recent ERC-20 transfers (whole token ~1 h, or one wallet ~24 h). Node failures and empty results are never charged.",
-      price: { xrpDrops: "2182", rlusd: "0.002", usdc: "0.002" },
+      price: { xrpDrops: "4364", rlusd: "0.004", usdc: "0.004" },
       tags: ["base", "evm", "onchain-data", "erc20", "balances"],
       validate: validateBaseData,
       handler: baseDataHandler,
@@ -134,7 +138,7 @@ export function ownServices(env: Env): PaidService[] {
       slug: "xrpl-more", kind: "own", providerId: "own", payTo,
       name: "XRPL NFTs, AMM, order books, history",
       description: "More XRP Ledger data from public nodes with fallback: NFTs held by an account (decoded URIs), AMM pool reserves/price/fee for any pair, live DEX order book (funded amounts), and recent transaction history. Empty results are not charged.",
-      price: { xrpDrops: "1091", rlusd: "0.001", usdc: "0.001" },
+      price: { xrpDrops: "3273", rlusd: "0.003", usdc: "0.003" },
       tags: ["xrpl", "nft", "amm", "dex", "onchain-data"],
       validate: validateXrplMore,
       handler: xrplMoreHandler,
@@ -149,7 +153,7 @@ export function ownServices(env: Env): PaidService[] {
       slug: "xrpl-presend", kind: "own", providerId: "own", payTo,
       name: "XRPL pre-send payment check",
       description: "Check an XRP Ledger payment before you sign it: destination exists (or the XRP amount covers the reserve to create it), destination tag required, DepositAuth and preauthorization, DisallowXRP, blackholed destination, and for tokens the trust line, its limit, issuer freeze/global freeze and authorization. Returns ok_to_send / send_with_caution / do_not_send.",
-      price: { xrpDrops: "1091", rlusd: "0.001", usdc: "0.001" },
+      price: { xrpDrops: "5454", rlusd: "0.005", usdc: "0.005" },
       tags: ["xrpl", "payments", "destination-tag", "pre-flight", "safety"],
       validate: (req) => validatePresend(req),
       handler: (req, env) => presendHandler(req, env),
@@ -171,7 +175,7 @@ export function ownServices(env: Env): PaidService[] {
       slug: "web-ai", kind: "own", providerId: "own", payTo,
       name: "Web page summary and field extraction",
       description: "Summarize a public web page or extract the fields you name (title, author, published date, price, rating, etc. from page text, meta tags and JSON-LD). Honors robots.txt (also on redirects), refuses private/local addresses on every redirect, and does not harvest emails or phone numbers. Pages with no readable text or none of the fields are not charged.",
-      price: { xrpDrops: "5453", rlusd: "0.005", usdc: "0.005" },
+      price: { xrpDrops: "10905", rlusd: "0.01", usdc: "0.01" },
       tags: ["web", "summary", "extract", "llm-input", "readability"],
       validate: validateWebAi,
       handler: webAiHandler,
