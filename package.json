@@ -1,6 +1,6 @@
 {
   "name": "glitter-agent-gate",
-  "version": "1.2.0",
+  "version": "1.2.4",
   "description": "Pay-per-call agent tools over x402 on the XRP Ledger (XRP + RLUSD), Cloudflare Worker",
   "scripts": {
     "dev": "wrangler dev --local --port 8787",

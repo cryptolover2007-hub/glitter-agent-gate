@@ -41,7 +41,7 @@ export async function handleMcp(req: Request, env: Env, origin: string, services
 async function one(m: any, req: Request, origin: string, services: PaidService[], call: (r: Request) => Promise<Response>) {
   const { id, method, params = {} } = m ?? {};
   if (id === undefined || id === null) return null; // notifications
-  if (method === "initialize") return ok(id, { protocolVersion: PROTOCOL, capabilities: { tools: { listChanged: false } }, serverInfo: { name: "glitter-agent-gate", title: "Glitter Agent Gate", version: "1.2.0" },
+  if (method === "initialize") return ok(id, { protocolVersion: PROTOCOL, capabilities: { tools: { listChanged: false } }, serverInfo: { name: "glitter-agent-gate", title: "Glitter Agent Gate", version: "1.2.4" },
     instructions: "Pay-per-call tools: Base and XRPL token safety, honeypot/tax simulation, XRPL pre-send checks, Base and XRPL on-chain data, web page Markdown and summaries. Call a tool without payment to get its x402 requirements, then retry with params._meta[\"x402/payment\"]. Failed calls are not charged." });
   if (method === "ping") return ok(id, {});
   if (method === "tools/list") return ok(id, { tools: tools(services).map(({ slug, path, ...t }) => t) });

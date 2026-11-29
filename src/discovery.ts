@@ -4,7 +4,7 @@ import type { Env, PaidService } from "./types";
 import { amountDisplay, assetSymbol, bazaarExtension, buildAccepts, resourceInfo, solanaRail, v1Requirement } from "./x402";
 import { json } from "./util";
 
-export const VERSION = "1.2.0";
+export const VERSION = "1.2.4";
 const urlFor = (origin: string, svc: PaidService, path: string) => `${origin}/s/${svc.slug}${path}`;
 /** Probe-able URL for crawlers: routes with required query params get their documented example values, so a bare GET returns the 402 instead of a 400. */
 const probeUrlFor = (origin: string, svc: PaidService, r: { path: string; query?: Record<string, { required?: boolean; example?: string }> }) => {
